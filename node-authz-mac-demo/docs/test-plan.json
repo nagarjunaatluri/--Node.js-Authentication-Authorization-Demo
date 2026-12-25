@@ -1,0 +1,42 @@
+{
+  "project": "Node.js Authentication and Authorization",
+  "scenarios": [
+    {
+      "id": "AUTH-01",
+      "scenario": "Valid login",
+      "expectedStatus": 200
+    },
+    {
+      "id": "AUTH-02",
+      "scenario": "Invalid password",
+      "expectedStatus": 401
+    },
+    {
+      "id": "AUTH-03",
+      "scenario": "Missing bearer token",
+      "expectedStatus": 401
+    },
+    {
+      "id": "AUTHZ-01",
+      "scenario": "Employee calls admin endpoint",
+      "expectedStatus": 403
+    },
+    {
+      "id": "AUTHZ-02",
+      "scenario": "Employee reads another employee profile",
+      "expectedStatus": 403
+    },
+    {
+      "id": "AUTHZ-03",
+      "scenario": "Demoted manager reuses old token in jwt-only mode",
+      "expectedStatus": 200,
+      "interpretation": "Demonstrates stale role claim weakness"
+    },
+    {
+      "id": "AUTHZ-04",
+      "scenario": "Demoted manager reuses old token in db-backed mode",
+      "expectedStatus": 403,
+      "interpretation": "Current role is enforced"
+    }
+  ]
+}
