@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Identity & Access Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><div><span class="eyebrow">ENGINEERING DEMO</span><h1>Identity & Access Control</h1><p>Node.js · Express · JWT · Role-based authorization</p></div><span id="mode" class="pill">Loading mode…</span></header>
+  <main>
+    <section class="panel">
+      <h2>Sign in</h2>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" value="admin@example.com" required></label>
+        <label>Password<input id="password" type="password" value="Admin123!" required></label>
+        <button>Login</button>
+      </form>
+      <p class="hint">Demo accounts: admin@example.com / Admin123! · manager@example.com / Manager123! · employee@example.com / Employee123!</p>
+      <button id="logout" class="secondary" hidden>Logout</button>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel">
+      <h2>Current session</h2>
+      <pre id="session">Not authenticated</pre>
+      <div class="actions">
+        <button id="me" class="secondary">GET /api/auth/me</button>
+        <button id="secret" class="secondary">GET admin secret</button>
+        <button id="users" class="secondary">GET users</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Admin: change a user's role</h2>
+      <p class="hint">Sign in as Admin. Change the employee account to Manager or Employee. Keep the target user's original token in a separate browser session or copy it for the API demo.</p>
+      <label>Target user ID<input id="targetId" value="u-employee"></label>
+      <label>New role<select id="newRole"><option>EMPLOYEE</option><option>MANAGER</option><option>ADMIN</option></select></label>
+      <button id="changeRole">Change role</button>
+    </section>
+    <section class="panel">
+      <h2>API response</h2>
+      <pre id="output">API responses will appear here.</pre>
+    </section>
+    <section class="panel">
+      <h2>Security behavior to demonstrate</h2>
+      <ol>
+        <li>JWT-only mode trusts the role claim already inside the signed token.</li>
+        <li>Change the user's role in the database while keeping the old token.</li>
+        <li>In DB-backed mode, the next protected request reads the current role and rejects stale privileges.</li>
+      </ol>
+      <p class="hint">This is a local engineering demo, not production-ready identity infrastructure. See README for limitations.</p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

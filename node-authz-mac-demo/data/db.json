@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "name": "Alex Admin",
+      "email": "admin@example.com",
+      "passwordHash": "$2a$10$26k8PQe/27DnOZOfVOG/5OyQ7LTepL6YxexUuipkFz5IqAPzvrCSi",
+      "role": "ADMIN",
+      "active": true,
+      "authzVersion": 1
+    },
+    {
+      "id": "u-manager",
+      "name": "Morgan Manager",
+      "email": "manager@example.com",
+      "passwordHash": "$2a$10$1WYDD3VGpSITPMqsJ2SiyuCRKMBIKyJyBzzfhya8EeZRBnglfCw2q",
+      "role": "MANAGER",
+      "active": true,
+      "authzVersion": 1
+    },
+    {
+      "id": "u-employee",
+      "name": "Evan Employee",
+      "email": "employee@example.com",
+      "passwordHash": "$2a$10$nDryPqrbrIo3K2vOj2.xE./zqqr3edPMsJdQOD45e8NQCa2J1rqYS",
+      "role": "EMPLOYEE",
+      "active": true,
+      "authzVersion": 1
+    }
+  ],
+  "audit": []
+}

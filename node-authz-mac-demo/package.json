@@ -1,0 +1,20 @@
+{
+  "name": "node-authz-mac-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js authentication and role-based authorization demo",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "reset": "node scripts/reset-data.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
